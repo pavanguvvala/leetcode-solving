@@ -10,6 +10,6 @@ class Solution:
                     prime[j] = 0
         cn = 0
         for i in range(2,n):
-            if (prime[i]):
+            if prime[i]:
                 cn+=1
         return cn
