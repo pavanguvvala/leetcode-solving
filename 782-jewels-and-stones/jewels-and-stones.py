@@ -1,8 +1,10 @@
-from collections import Counter
+from collections import defaultdict
 class Solution:
     def numJewelsInStones(self, jewels: str, stones: str) -> int:
-        c = Counter(stones)
+        d = defaultdict(int)
+        for i in stones:
+            d[i]+=1
         sumie = 0
         for i in jewels:
-            sumie+=c[i]
+            sumie+=d.get(i,0)
         return sumie
