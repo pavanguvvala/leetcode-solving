@@ -1,7 +1,18 @@
 class Solution:
     def thirdMax(self, nums: list[int]) -> int:
-        nums = set(nums)
-        nums = list(nums)
-        nums.sort(reverse = True)
-        if len(nums) < 3 : return nums[0]
-        return nums[2]
+        first = second = third = -float('inf')
+        for i in nums:
+            if i == first or i == second or i == third :
+                continue
+            if i>first:
+                third = second
+                second = first
+                first = i
+            elif i>second :
+                third = second
+                second = i
+            elif i>third :
+                third = i
+        print(first,second,third)
+        if third == -float('inf') : return first
+        return third
