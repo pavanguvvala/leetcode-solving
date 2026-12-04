@@ -1,6 +1,7 @@
-from collections import Counter
 class Solution:
     def singleNumber(self, nums: list[int]) -> int:
-        c = Counter(nums)
-        for i in c.keys():
-            if c[i]<2 : return i
+        d = {}
+        for i in nums:
+            d[i] = d.get(i,0) + 1
+        for keys in d.keys():
+            if d[keys]<2: return keys
